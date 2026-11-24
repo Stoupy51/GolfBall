@@ -3,7 +3,7 @@
 #
 # @executed	as & at the player who summoned the ball
 #
-# @within	???
+# @within	(public)
 #
 # @description		Manage the summoning of a golf ball, forcing the sulfur cube base (26.2+ vanilla physics) instead of the default cat base
 # 				⚠️ Vanilla limitation: a sulfur cube holding a block has its step height hardcoded to 0, so it cannot step up slabs or snow layers

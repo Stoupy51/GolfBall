@@ -3,7 +3,7 @@
 #
 # @executed	as & at the player who summoned the ball
 #
-# @within	???
+# @within	(public)
 #
 # @description		Manage the summoning of a golf ball
 #

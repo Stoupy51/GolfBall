@@ -7,7 +7,6 @@
 # Confirm load
 tellraw @a[tag=convention.debug] {"text":"[Loaded GolfBall v1.6.1]","color":"green"}
 scoreboard players set #golf_ball.loaded load.status 1
-function golf_ball:v1.6.1/load/set_items_storage
 
 scoreboard objectives remove golf_ball.right_click
 

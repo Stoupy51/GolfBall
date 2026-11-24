@@ -3,7 +3,7 @@
 #
 # @executed	as & at the player that executes the command
 #
-# @within	???
+# @within	(public)
 #
 # @description		Teleport the ball back to its original position
 #
