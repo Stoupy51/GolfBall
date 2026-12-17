@@ -3,8 +3,8 @@
 #
 # @executed	as @e[type=item_display,tag=golf_ball.display] & at @s
 #
-# @within	golf_ball:v1.6.1/tick [ as @e[type=item_display,tag=golf_ball.display] & at @s ]
-#			golf_ball:v1.6.1/tick
+# @within	golf_ball:v1.6.2/tick [ as @e[type=item_display,tag=golf_ball.display] & at @s ]
+#			golf_ball:v1.6.2/tick
 #
 # @description		Manage the tick of the ball
 #

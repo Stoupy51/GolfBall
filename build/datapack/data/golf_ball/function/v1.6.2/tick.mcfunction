@@ -1,7 +1,7 @@
 
-#> golf_ball:v1.6.1/tick
+#> golf_ball:v1.6.2/tick
 #
-# @within	golf_ball:v1.6.1/load/tick_verification
+# @within	golf_ball:v1.6.2/load/tick_verification
 #
 
 # Ball ticking
