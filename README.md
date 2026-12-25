@@ -14,6 +14,7 @@
 - 🎮 `/function golf_ball:summon`: Turns the player executing the command into a golf ball (e.g: `/execute as <player> positioned 123 100 54 run function golf_ball:summon`)
 - 🔄 `/function golf_ball:respawn`: Rolls back the ball to the last shot position (e.g: `/execute as <player> run function golf_ball:respawn`)
 
+🎒 While a player is a ball, the items of their offhand and last hotbar slot are put aside. They get them back when they leave the ball, whatever the reason.
 
 ## 🆕 Physics Engines (since 1.6.0)
 Since Minecraft 26.2, you can alternatively summon the ball as a tiny **sulfur cube** holding an absorbed sponge (the vanilla "Golf Ball" archetype 🏌️) with `/function golf_ball:sulfur_cube`.<br>

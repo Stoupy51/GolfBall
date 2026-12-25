@@ -3,6 +3,7 @@
 from stewbeet import Context, write_load_file, write_tick_file
 
 from user.ball import setup_ball_functions
+from user.items import setup_items_functions
 from user.resources import setup_resources
 from user.right_click import setup_right_click_functions
 from user.summon import setup_summon_functions
@@ -14,6 +15,7 @@ def beet_default(ctx: Context) -> None:
 
 	# Setup all functions (ball ticking/physics, summon/respawn, right click handling)
 	setup_ball_functions(ctx)
+	setup_items_functions(ctx)
 	setup_summon_functions(ctx)
 	setup_right_click_functions(ctx)
 
@@ -23,7 +25,9 @@ def beet_default(ctx: Context) -> None:
 	write_tick_file(f"""
 # Ball ticking
 execute if score #total_balls {ns}.data matches 1.. as @e[type=item_display,tag={ns}.display] at @s run function {ns}:ball/tick_display
-#execute if score #total_balls {ns}.data matches 1.. as @e[type=item_display,tag={ns}.display,x=107,y=53,z=-134,dx=56,dy=56,dz=20] at @s run function {ns}:ball/tick_display
+
+# Players whose ball is gone (removed, or left behind). A dead one waits for their respawn, as their inventory is about to be emptied
+execute as @a[tag={ns}.player,predicate=!{ns}:has_vehicle] unless data entity @s {{Health:0.0f}} run function {ns}:ball/restore_player
 """)
 
 	write_load_file(f"""

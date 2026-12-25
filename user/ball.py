@@ -151,11 +151,6 @@ scoreboard players operation @s {ns}.motion_z -= #z_motion_to_add {ns}.data
 # Advancement revoke
 advancement revoke @s only {ns}:exit_player
 
-# Remove custom items and invisibility
-clear @s *[custom_data~{{{ns}:1b}}]
-clear @s *[custom_data~{{exit_{ns}:1b}}]
-effect clear @s invisibility
-
 # Remove the ball
 execute on vehicle run tag @s add {ns}.dead
 execute on vehicle on passengers run kill @s[type=!player]
@@ -165,8 +160,21 @@ execute on vehicle run kill @s
 ride @s dismount
 tp @s ~ ~1 ~
 
-# Restore player size
+function {ns}:ball/restore_player
+""")
+
+	write_function(f"{ns}:ball/restore_player", f"""
+#> {ns}:ball/restore_player
+#
+# @executed			as a player who is a ball no more
+#
+# @description		Give the player their size, their visibility and their items back
+#
+
+tag @s remove {ns}.player
+effect clear @s invisibility
 attribute @s minecraft:scale base reset
+function {ns}:items/give_back
 """)
 
 	write_function(f"{ns}:ball/physics", f"""
@@ -375,10 +383,10 @@ execute if score #alive {ns}.data matches 1 on vehicle at @s run function {ns}:b
 # Invisibility effect
 effect give @s invisibility 1 9 true
 
-# Items for right click detection (Make sure the offhand is empty and one of the two last slots in the hotbar is empty)
-execute unless data entity @s equipment.offhand.components."minecraft:custom_data".{ns} run item replace entity @s weapon.offhand with stone[item_model="air",item_name={{"text":"Right Click Detection","color":"gray"}},custom_data={{{ns}:1b}},enchantments={{"{ns}:invulnerable":1}},attribute_modifiers=[{{"id":"{ns}:block_interaction_range","type":"block_interaction_range",amount:-1024,operation:"add_value",slot:"any"}}],consumable={{consume_seconds:1000000}}]
-execute unless data entity @s Inventory[].components."minecraft:custom_data".exit_{ns} if data entity @s Inventory[{{Slot:8b}}] run item replace entity @s hotbar.7 with barrier[custom_data={{exit_{ns}:1b}},item_name={{"text":"Abandon","color":"red","italic":false}},attribute_modifiers=[{{"id":"{ns}:block_interaction_range","type":"block_interaction_range",amount:-1024,operation:"add_value",slot:"any"}}],consumable={{}}]
-execute unless data entity @s Inventory[].components."minecraft:custom_data".exit_{ns} run item replace entity @s hotbar.8 with barrier[custom_data={{exit_{ns}:1b}},item_name={{"text":"Abandon","color":"red","italic":false}},attribute_modifiers=[{{"id":"{ns}:block_interaction_range","type":"block_interaction_range",amount:-1024,operation:"add_value",slot:"any"}}],consumable={{}}]
+# Items of the ball, those of the player are given back when they leave it
+tag @s add {ns}.player
+execute unless data entity @s equipment.offhand.components."minecraft:custom_data".{ns} run function {ns}:items/take_offhand
+execute unless data entity @s Inventory[].components."minecraft:custom_data".exit_{ns} run function {ns}:items/take_hotbar
 
 # Right click detection score (when the player stops right clicking)
 execute if score @s {ns}.right_click matches 1.. run scoreboard players remove @s {ns}.right_click 1
