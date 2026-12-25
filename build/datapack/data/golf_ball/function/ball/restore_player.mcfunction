@@ -4,7 +4,7 @@
 # @executed	as the player & at current position
 #
 # @within	golf_ball:ball/exit_player
-#			golf_ball:v1.6.2/tick [ as @a[tag=golf_ball.player,predicate=!golf_ball:has_vehicle] ]
+#			golf_ball:v1.7.0/tick [ as @a[tag=golf_ball.player,predicate=!golf_ball:has_vehicle] ]
 #
 # @description		Give the player their size, their visibility and their items back
 #
